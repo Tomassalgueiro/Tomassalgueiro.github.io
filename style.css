@@ -5,6 +5,34 @@
   font-style: normal;
 }
 
-.header {
+:root { 
+  --primary-bg-color: #A04840;
+  --primary-text-color: #FDF0D5;
+}
+
+* {
+	background-color: var(--primary-bg-color);
 	font-family: Coolvetica;
+}
+	
+.name {
+	font-size: 45px;
+	margin: 2px 0 0 15%;
+	color: var(--primary-text-color);
+}
+
+.tabs {
+	font-size: 35px;
+	color: var(--primary-text-color);
+	list-style: none;
+	gap: 13%;
+
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+
+.tabs li {
+	text-decoration: underline;
 }
