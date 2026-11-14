@@ -19,33 +19,31 @@
 	   </div>
 
 	   <div class="tabs">
-	       <input type="radio" name="tabset" id="about" checked>
-	       <input type="radio" name="tabset" id="experience">
-	       <input type="radio" name="tabset" id="projects">
-
-	       <ul class="tabs-labels">
-		  <li><label for="about">About</label></li>
-	          <li><label for="experience">Experience</label></li>
-	          <li><label for="projects">Projects</label></li>
+	       <ul class="tabs-labels" role="tablist">
+		  <li><button class="tab-btn active" role="tab" aria-selected="true" data-target="about">About</button></li>
+		  <li><button class="tab-btn" role="tab" aria-selected="false" data-target="experience">Experience</button></li>
+		  <li><button class="tab-btn" role="tab" aria-selected="false" data-target="projects">Projects</button></li>
 	       </ul>
 	       
-
 	       <div class="tab-panels">
-		       <section class="panel" id="panel1">
+		       <section class="panel active" id="about">
 
+			<p>
+				random bs <label id="numbers"> asdadksjad</label>		
+			</p>
 			   <div class="contacts">
 			       <h1>Contacts</h1>	
 			   </div>
-
 			   <ul class="contactinfo">
 			       <li>E-mail: <a target="_blank" href="mailto:tsalgueiro6@gmail.com">tsalgueiro6@gmail.com</a></li>
 			       <li>LinkedIn: <a target="_blank" href="https://www.linkedin.com/in/tomas-salgueiro-31729939a/">Connect with me!</a></li>
 			       <li>Github: <a target="_blank" href="https://github.com/Tomassalgueiro">Press me</a> </li>
 			   </ul>
 		       </section>
-		       <section class="panel" id="panel2">hidden</section>
-		       <section class="panel" id="panel3">hidden</section>
+		       <section class="panel" id="experience"></section>
+		       <section class="panel" id="projects"></section>
 	       </div>
 	   </div>
+	   <script src="script.js"></script>
     </body>
 </html>

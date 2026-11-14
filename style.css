@@ -13,9 +13,12 @@
 }
 
 * {
-	background-color: var(--primary-bg-color);
 	font-family: "Coolvetica", sans-serif;
 }	
+
+body {
+	background-color: var(--primary-bg-color);
+}
 
 .name {
 	font-size: 45px;
@@ -23,15 +26,7 @@
 	color: var(--primary-text-color);
 }
 
-.tabs input[type="radio"] { 
-	position: absolute;
-	opacity: 0;
-	pointer-events: none;
-}
-
 .tabs-labels {
-	font-size: 40px;
-	color: var(--primary-text-color);
 	list-style: none;
 	gap: 13%;
 	margin-top: 3%;
@@ -42,32 +37,37 @@
 	align-items: center;
 }
 
-.tabs-labels label {
+.tab-btn {
+	background: none;
+	border: none;
+	padding: 0;
+	font-size: 40px;
+	color: var(--primary-text-color);
 	cursor: pointer;
 	text-decoration: underline;
 	transition: color 0.3s ease;
 }
 
-.tabs-labels label:hover {
+.tab-btn:hover {
 	color: var(--secondary-text-color);
+}
+
+.tab-btn.active {
+	color: var(--alternate-text-color);
 }
 
 .tab-panels .panel {
 	display: none;
 }
 
-#about:checked ~ .tabs-labels label[for="about"],
-#experience:checked ~ .tabs-labels label[for="experience"],
-#projects:checked ~ .tabs-labels label[for="projects"] {
-  color: var(--alternate-text-color);
+.tab-panels .panel.active {
+	display: block;
 }
 
-#about:checked ~ .tab-panels #panel1,
-#experience:checked ~ .tab-panels #panel2,
-#projects:checked ~ .tab-panels #panel3 {
-  display: block;
-}
 
+/* ==========
+ * about page 
+ * ========== */
 
 .contacts {
 	font-size: 35px;
