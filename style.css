@@ -23,21 +23,51 @@
 	color: var(--primary-text-color);
 }
 
-.tabs {
+.tabs input[type="radio"] { 
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.tabs-labels {
 	font-size: 40px;
 	color: var(--primary-text-color);
 	list-style: none;
 	gap: 13%;
 	margin-top: 10%;
+	padding: 0;
 
 	display: flex;
 	justify-content: center;
 	align-items: center;
 }
 
-.tabs li {
+.tabs-labels label {
+	cursor: pointer;
 	text-decoration: underline;
+	transition: color 0.3s ease;
 }
+
+.tabs-labels label:hover {
+	color: var(--secondary-text-color);
+}
+
+.tab-panels .panel {
+	display: none;
+}
+
+#about:checked ~ .tabs-labels label[for="about"],
+#experience:checked ~ .tabs-labels label[for="experience"],
+#projects:checked ~ .tabs-labels label[for="projects"] {
+  color: var(--alternate-text-color);
+}
+
+#about:checked ~ .tab-panels #panel1,
+#experience:checked ~ .tab-panels #panel2,
+#projects:checked ~ .tab-panels #panel3 {
+  display: block;
+}
+
 
 .contacts {
 	font-size: 35px;
@@ -59,10 +89,7 @@
 	transition: color 0.3s ease, transform 0.3s ease;
 }
 
-.contactinfo a:link {
-	color: var(--secondary-text-color);
-}
-
+.contactinfo a:link,
 .contactinfo a:visited {
 	color: var(--secondary-text-color);
 }
