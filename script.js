@@ -13,10 +13,6 @@ function activeTab(targetId) {
 	});
 }
 
-function age() {
-	document.getElementById('numbers').textContent = "whigga";
-}
-
 tabButtons.forEach((button) => {
 	button.addEventListener('click', () => {
 		const targetId = button.dataset.target;
@@ -31,4 +27,18 @@ if (initialHash && document.getElementById(initialHash)) {
 	activeTab(initialHash);
 }
 
+function calculateAge () {
+    birthDate = new Date(2005, 11, 20);
+    otherDate = new Date();
 
+    var years = (otherDate.getFullYear() - birthDate.getFullYear());
+
+    if (otherDate.getMonth() < birthDate.getMonth() ||
+        otherDate.getMonth() == birthDate.getMonth() && otherDate.getDate() < birthDate.getDate()) {
+        years--;
+    }
+
+    document.getElementById("age").textContent = years;
+}
+
+calculateAge();

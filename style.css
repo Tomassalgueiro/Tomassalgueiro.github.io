@@ -22,14 +22,33 @@ body {
 
 .name {
 	font-size: 45px;
-	margin: 1% 0 0 15%;
+	margin: 1% 0 0 0;
+	padding-left: 15%;
 	color: var(--primary-text-color);
+}
+
+.headerInfo {
+	display: flex;
+	justify-content: space-between;
+	align-items: last baseline;
+	width: 100%;
+}
+
+.details {
+	margin-right: 15%;
+	text-align: right;
+	font-size: 1.7rem;
+	color: var(--primary-text-color);
+}
+
+.details p {
+	margin: 0;
 }
 
 .tabs-labels {
 	list-style: none;
 	gap: 13%;
-	margin-top: 3%;
+	margin-top: 5px;
 	padding: 0;
 
 	display: flex;
@@ -115,4 +134,19 @@ body {
 .contactinfo a:hover::after {
     transform: scaleX(1);
     transform-origin: left;
+}
+
+body::before {
+        content: '';
+        position: fixed;
+        inset: 24px;
+        border-radius: 20px;
+        box-shadow: 0 0 0 100vmax var(--primary-text-color);
+        pointer-events: none;
+        z-index: 1000;
+}
+
+body {
+	margin: 0;
+	padding: 24px;
 }
