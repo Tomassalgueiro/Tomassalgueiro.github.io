@@ -89,13 +89,13 @@ body {
  * ========== */
 
 .contacts {
-	font-size: 35px;
+	font-size: 30px;
 	margin: 10% 0 0 15%;
 	color: var(--primary-text-color);
 }
 
 .contactinfo {
-	font-size: 35px;
+	font-size: 30px;
 	list-style: square;
 	color: var(--primary-text-color);
 	margin: 5% 0 0 18%;
