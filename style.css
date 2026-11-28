@@ -177,6 +177,11 @@ h2:focus {
     display: block;
 }
 
+.photo img {
+    object-position: center 60%;
+    filter: grayscale(0.15) contrast(1.05);
+}
+
 .photo-placeholder {
     border: 1px solid var(--line);
 }
@@ -385,6 +390,21 @@ h2 {
     font-size: clamp(1.25rem, 2.4vw, 1.75rem);
     border-bottom: none !important;
     justify-self: start;
+}
+
+.cv-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 2rem;
+}
+
+.ext {
+    margin-left: 0.4rem;
+    font-family: var(--body);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    vertical-align: super;
 }
 
 /* ---------- Responsive ---------- */
