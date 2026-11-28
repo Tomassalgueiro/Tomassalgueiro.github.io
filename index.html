@@ -1,63 +1,130 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Tomás Salgueiro | Informatics and Computing Engineer</title>
-	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23171614'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='%23754043' stroke-width='2'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='800' font-size='14' text-anchor='middle' fill='%239a8873'%3ETS%3C/text%3E%3C/svg%3E">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tomás Salgueiro</title>
+    <meta name="description" content="Tomás Salgueiro, Informatics and Computing Engineer based in Porto, Portugal.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111311'/%3E%3Ccircle cx='24' cy='24' r='3' fill='%23AF3C43'/%3E%3Ctext x='5' y='22' font-family='Arial' font-weight='800' font-size='15' fill='%23E8E6E1'%3ETS%3C/text%3E%3C/svg%3E">
 
-        <link rel="stylesheet" href="style.css">
+    <!-- Enables the slide layout; without JS the page falls back to normal scrolling. -->
+    <script>document.documentElement.classList.add('js');</script>
 
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    </head>
+    <link rel="preload" href="assets/fonts/Coolvetica%20Rg.otf" as="font" type="font/otf" crossorigin>
+    <link rel="stylesheet" href="style.css">
+</head>
 
-    <body>
-	<div class="headerInfo">
-	   <div class="name">
-	       <h1>Tomás Salgueiro</h1>	
-	   </div>
-	   <div class="details">
-	       <p><span id="age">0</span> years old</p>
-	       <p>Porto, Portugal</p>
-	   </div>
-	</div>
+<body data-view="home">
 
-	   <div class="tabs">
-	       <ul class="tabs-labels" role="tablist">
-		  <li><button class="tab-btn active" role="tab" aria-selected="true" data-target="about">About</button></li>
-		  <li><button class="tab-btn" role="tab" aria-selected="false" data-target="experience">Experience</button></li>
-		  <li><button class="tab-btn" role="tab" aria-selected="false" data-target="projects">Projects</button></li>
-	       </ul>
-	       
-	       <div class="tab-panels">
-		       <section class="panel active" id="about">
-			<p>
-			  Recent gradutate in Informatics and Computing Engineering.
-			  I just finished my bachelor's degree at the Faculty of Engineering of the University of Porto (FEUP). 
-			  Currently enrolled in my Master's in Informatics and Computing Engineering. 
-			  <br>
-			  I've always been fascinated by programming and started my journey one year before i started my degree.
-			  Early on, I started with python, however I've learned and experienced many diversities, in languages and frameworks
-			  in different projects.
-			</p>
-			   <div class="contacts">
-			       <h1>Contacts</h1>	
-			   </div>
-			   <ul class="contactinfo">
-			       <li>E-mail: <a target="_blank" href="mailto:tsalgueiro6@gmail.com">tsalgueiro6@gmail.com</a></li>
-			       <li>LinkedIn: <a target="_blank" href="https://www.linkedin.com/in/tomas-salgueiro-31729939a/">Connect with me!</a></li>
-			       <li>Github: <a target="_blank" href="https://github.com/Tomassalgueiro">Check out my Repositories</a> </li>
-			   </ul>
-		       </section>
-		       <section class="panel" id="experience"></section>
-			<p>
-			  This section shows all the previous experiencies I've had professionally or in events.
-			</p>
-		       <section class="panel" id="projects"></section>
-	       </div>
-	   </div>
-	   <script src="script.js"></script>
-    </body>
+    <!-- Mini nav, visible once you leave the landing screen -->
+    <header class="bar" aria-label="Site">
+        <a class="bar-home" href="#" data-go="home">Tomás Salgueiro<span class="dot">.</span></a>
+        <nav aria-label="Sections">
+            <ul class="bar-links">
+                <li><a href="#about" data-go="about">About me</a></li>
+                <li><a href="#projects" data-go="projects">Projects</a></li>
+                <li><a href="#experiences" data-go="experiences">Experiences</a></li>
+                <li><a href="#contact" data-go="contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="track">
+
+        <!-- Home -->
+        <section class="screen home" data-view="home" aria-label="Home">
+            <div class="home-text">
+                <h1 class="name">
+                    <span>Tomás</span>
+                    <span>Salgueiro<span class="dot">.</span></span>
+                </h1>
+                <nav aria-label="Main">
+                    <ol class="home-links">
+                        <li><a href="#about" data-go="about"><span class="num">01</span>About me</a></li>
+                        <li><a href="#projects" data-go="projects"><span class="num">02</span>Projects</a></li>
+                        <li><a href="#experiences" data-go="experiences"><span class="num">03</span>Experiences</a></li>
+                        <li><a href="#contact" data-go="contact"><span class="num">04</span>Contact</a></li>
+                    </ol>
+                </nav>
+            </div>
+
+            <!-- Photo: replace the placeholder div with
+                 <img src="assets/images/me.jpg" alt="Portrait of Tomás Salgueiro"> -->
+            <figure class="photo">
+                <div class="photo-placeholder" aria-hidden="true"></div>
+            </figure>
+        </section>
+
+        <!-- About -->
+        <section class="screen" id="about" data-view="about" aria-labelledby="about-title">
+            <div class="content">
+                <h2 id="about-title" tabindex="-1"><span class="num">01</span>About me</h2>
+                <p>
+                    Recent graduate in Informatics and Computing Engineering. I finished my
+                    bachelor's degree at the Faculty of Engineering of the University of Porto (FEUP)
+                    and I'm currently enrolled in the Master's in Informatics and Computing Engineering.
+                </p>
+                <p>
+                    I've always been fascinated by programming and started my journey a year before
+                    my degree. I began with Python, and since then I've worked with many languages
+                    and frameworks across different projects.
+                </p>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section class="screen" id="projects" data-view="projects" aria-labelledby="projects-title">
+            <div class="content">
+                <h2 id="projects-title" tabindex="-1"><span class="num">02</span>Projects</h2>
+                <ul class="entries">
+                    <!-- Template:
+                    <li class="entry">
+                        <div class="entry-head">
+                            <h3><a href="https://github.com/..." target="_blank" rel="noopener">Project name</a></h3>
+                            <span class="meta">2025</span>
+                        </div>
+                        <p>One or two lines on what it is and what you built.</p>
+                        <p class="tags">Python · React · PostgreSQL</p>
+                    </li>
+                    -->
+                </ul>
+                <p class="muted">Coming soon.</p>
+            </div>
+        </section>
+
+        <!-- Experiences -->
+        <section class="screen" id="experiences" data-view="experiences" aria-labelledby="experiences-title">
+            <div class="content">
+                <h2 id="experiences-title" tabindex="-1"><span class="num">03</span>Experiences</h2>
+                <p>Previous experiences I've had, professionally or at events.</p>
+                <ul class="entries">
+                    <!-- Template:
+                    <li class="entry">
+                        <div class="entry-head">
+                            <h3>Role · Company / Event</h3>
+                            <span class="meta">2024 — 2025</span>
+                        </div>
+                        <p>What you did there.</p>
+                    </li>
+                    -->
+                </ul>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="screen" id="contact" data-view="contact" aria-labelledby="contact-title">
+            <div class="content">
+                <h2 id="contact-title" tabindex="-1"><span class="num">04</span>Contact</h2>
+                <ul class="contact-list">
+                    <li><span class="label">E-mail</span><a href="mailto:tsalgueiro6@gmail.com">tsalgueiro6@gmail.com</a></li>
+                    <li><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/tomas-salgueiro-31729939a/" target="_blank" rel="noopener">tomas-salgueiro</a></li>
+                    <li><span class="label">GitHub</span><a href="https://github.com/Tomassalgueiro" target="_blank" rel="noopener">Tomassalgueiro</a></li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
 </html>

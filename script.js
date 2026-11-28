@@ -1,44 +1,69 @@
-const tabButtons = document.querySelectorAll('.tab-btn');
-const panels = document.querySelectorAll('.panel');
+const track = document.querySelector('.track');
+const screens = [...document.querySelectorAll('.screen')];
+const views = screens.map((s) => s.dataset.view);
+const barLinks = document.querySelectorAll('.bar-links a');
 
-function activeTab(targetId) {
-	tabButtons.forEach((btn) => {
-		const isMatch = btn.dataset.target === targetId;
-		btn.classList.toggle('active', isMatch);
-		btn.setAttribute('aria-selected', isMatch);
-	});
+const SLIDE_MS = 900; // keep in sync with --slide in style.css
 
-	panels.forEach((panel) => {
-		panel.classList.toggle('active', panel.id === targetId);
-	});
+let current = null;
+
+function resetPageScroll() {
+    // Browsers may jump to a #hash target even with overflow hidden; undo that.
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
 }
 
-tabButtons.forEach((button) => {
-	button.addEventListener('click', () => {
-		const targetId = button.dataset.target;
-		activeTab(targetId);
+function go(view, { push = true, animate = true } = {}) {
+    if (!views.includes(view)) view = 'home';
+    if (view === current) return;
 
-		history.replaceState(null, '', `#${targetId}`);
-	});
-});
+    const index = views.indexOf(view);
 
-const initialHash = window.location.hash.slice(1);
-if (initialHash && document.getElementById(initialHash)) {
-	activeTab(initialHash);
-}
+    track.classList.toggle('no-anim', !animate);
+    track.style.transform = `translateY(${-index * 100}%)`;
 
-function calculateAge () {
-    birthDate = new Date(2005, 11, 20);
-    otherDate = new Date();
+    screens.forEach((screen, i) => {
+        screen.inert = i !== index; // off-screen sections can't be tabbed into
+        if (i === index) screen.scrollTop = 0;
+    });
 
-    var years = (otherDate.getFullYear() - birthDate.getFullYear());
+    document.body.dataset.view = view;
 
-    if (otherDate.getMonth() < birthDate.getMonth() ||
-        otherDate.getMonth() == birthDate.getMonth() && otherDate.getDate() < birthDate.getDate()) {
-        years--;
+    barLinks.forEach((link) => {
+        if (link.dataset.go === view) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+    });
+
+    if (push) {
+        const url = view === 'home' ? location.pathname + location.search : `#${view}`;
+        history.pushState({ view }, '', url);
     }
 
-    document.getElementById("age").textContent = years;
+    // Move focus to the section heading after the slide, for keyboard and screen reader users
+    if (current !== null) {
+        const heading = screens[index].querySelector('h2');
+        setTimeout(() => heading?.focus({ preventScroll: true }), animate ? SLIDE_MS : 0);
+    }
+
+    current = view;
+    resetPageScroll();
 }
 
-calculateAge();
+document.addEventListener('click', (e) => {
+    const link = e.target.closest('[data-go]');
+    if (!link) return;
+    e.preventDefault();
+    go(link.dataset.go);
+});
+
+window.addEventListener('popstate', () => {
+    go(location.hash.slice(1) || 'home', { push: false });
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && current !== 'home') go('home');
+});
+
+// Initial view from the URL, without animating
+go(location.hash.slice(1) || 'home', { push: false, animate: false });
+window.addEventListener('load', resetPageScroll);
