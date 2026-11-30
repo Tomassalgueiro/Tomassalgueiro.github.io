@@ -314,6 +314,82 @@ h2 {
     border-color: var(--accent);
 }
 
+/* About + education column */
+
+.content.about {
+    max-width: 64rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem);
+    grid-template-areas:
+        "title title"
+        "text  edu";
+    column-gap: 3rem;
+    align-items: start;
+}
+
+.about h2 {
+    grid-area: title;
+}
+
+.about-text {
+    grid-area: text;
+}
+
+.education {
+    grid-area: edu;
+    padding-left: 3rem;
+    border-left: 1px solid var(--line);
+}
+
+.side-label {
+    margin: 0 0 1.25rem;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.edu-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.edu-list li + li {
+    margin-top: 1.5rem;
+}
+
+.edu-list h4 {
+    margin: 0 0 0.3rem;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 1.3rem;
+    line-height: 1.15;
+}
+
+.content .edu-list .meta {
+    margin: 0;
+}
+
+/* Small screens: education drops under the text, divider turns horizontal */
+@media (max-width: 760px) {
+    .content.about {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "title"
+            "text"
+            "edu";
+    }
+
+    .education {
+        margin-top: 1rem;
+        padding: 1.75rem 0 0;
+        border-left: 0;
+        border-top: 1px solid var(--line);
+    }
+}
+
 /* Entries (projects / experiences) */
 
 .project-organization {

@@ -56,18 +56,33 @@
 
         <!-- About -->
         <section class="screen" id="about" data-view="about" aria-labelledby="about-title">
-            <div class="content">
+            <div class="content about">
                 <h2 id="about-title" tabindex="-1"><span class="num">01</span>About me</h2>
-                <p>
-                    Recent graduate in Informatics and Computing Engineering. I finished my
-                    bachelor's degree at the Faculty of Engineering of the University of Porto (FEUP)
-                    and I'm currently enrolled in the Master's in Informatics and Computing Engineering.
-                </p>
-                <p>
-                    I've always been fascinated by programming and started my journey a year before
-                    my degree. I began with Python, and since then I've worked with many languages
-                    and frameworks across different projects.
-                </p>
+                <div class="about-text">
+                    <p>
+                        Recent graduate in Informatics and Computing Engineering, currently doing my Master's.
+                    </p>
+                    <p>
+                        I've always been fascinated by programming and started my journey a year before
+                        my degree. I began with Python, and since then I've worked with many languages
+                        and frameworks across different projects.
+                    </p>
+                </div>
+
+                <!-- Education: side column with a divider line; stacks under the text on small screens -->
+                <section class="education" aria-labelledby="education-title">
+                    <h3 id="education-title" class="side-label">Education</h3>
+                    <ul class="edu-list">
+                        <li>
+                            <h4>Master's in Informatics and Computing Engineering</h4>
+                            <p class="meta">FEUP, University of Porto · 2026 — present</p>
+                        </li>
+                        <li>
+                            <h4>Bachelor's in Informatics and Computing Engineering</h4>
+                            <p class="meta">FEUP, University of Porto · Sep 2023 — Jun 2026</p>
+                        </li>
+                    </ul>
+                </section>
             </div>
         </section>
 
@@ -148,6 +163,31 @@
                         <p>What you did there.</p>
                     </li>
                     -->
+                    <li class="entry">
+                        <div class="entry-head">
+                            <h3>Curricular Internship · B-Simple</h3>
+                            <span class="meta">Feb — Jun 2026</span>
+                        </div>
+                        <p>Worked on a secure authorization and authentication application: the system that manages how users are identified, log in and get access on the platform.</p>
+                        <p>Used Keycloak for authentication and authorization, and Redis for caching and session data to keep the system responsive.</p>
+                        <p>Built the front end with Angular and the back-end APIs and business logic with NestJS, on a PostgreSQL database.</p>
+                        <span class="tags">Porto, Portugal · Angular · NestJS · PostgreSQL · Keycloak · Redis</span>
+                    </li>
+                    <li class="entry">
+                        <div class="entry-head">
+                            <h3>Participant · ENEI</h3>
+                            <span class="meta">2025 — 2026</span>
+                        </div>
+                        <p>Attended the 2025 and 2026 editions of the Encontro Nacional de Estudantes de Informática, which brings together informatics students from across Portugal for talks, workshops and other activities.</p>
+                    </li>
+                    <li class="entry">
+                        <div class="entry-head">
+                            <h3>Participant · BEST Porto Hackathon</h3>
+                            <span class="meta">Oct 2024</span>
+                        </div>
+                        <p>Worked with other students over two days, under time constraints, to tackle a proposed challenge.</p>
+                        <span class="tags">FCUP, Porto, Portugal</span>
+                    </li>
                 </ul>
             </div>
         </section>
@@ -156,6 +196,7 @@
         <section class="screen" id="contact" data-view="contact" aria-labelledby="contact-title">
             <div class="content">
                 <h2 id="contact-title" tabindex="-1"><span class="num">04</span>Contact</h2>
+                <p>I'm currently looking for full-time roles in backend or systems work. E-mail is the quickest way to reach me.</p>
                 <ul class="contact-list">
                     <li><span class="label">E-mail</span><a href="mailto:tsalgueiro6@gmail.com">tsalgueiro6@gmail.com</a></li>
                     <li><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/tomas-salgueiro-31729939a/" target="_blank" rel="noopener">tomas-salgueiro</a></li>
