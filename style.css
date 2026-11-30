@@ -315,6 +315,11 @@ h2 {
 
 /* Entries (projects / experiences) */
 
+.project-organization {
+	font-style: italic;
+	font-size: 0.965rem;
+}
+
 .entries {
     list-style: none;
     margin: 0;
