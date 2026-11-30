@@ -160,6 +160,42 @@ h2:focus {
     transform: translateX(0.5rem);
 }
 
+/* "Looking for work" note pointing at the Contact link */
+.home-links .has-note {
+    display: flex;
+    align-items: center;
+}
+
+.hire-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: 1.25rem;
+    font-size: 0.875rem;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    white-space: nowrap;
+}
+
+.hire-arrow {
+    display: block;
+    font-size: 1.1rem;
+    line-height: 1;
+    animation: nudge 1.6s var(--ease) infinite;
+}
+
+@keyframes nudge {
+    0%, 100% { transform: translateX(0); }
+    50%      { transform: translateX(-0.35rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hire-arrow {
+        animation: none;
+    }
+}
+
 .photo {
     margin: 0;
     justify-self: end;
