@@ -279,6 +279,7 @@ html:not(.js) .bar {
 .screen:not(.home) {
     display: flex;
     align-items: center;
+    align-items: safe center; /* falls back to the top when content is taller than the screen, so nothing gets cut off */
 }
 
 .content {
@@ -419,7 +420,17 @@ h2 {
     transform: none;
 }
 
-.tile-num {
+/* tile numbers come from list order, no need to number them by hand */
+.tiles {
+    counter-reset: tile;
+}
+
+.tiles li {
+    counter-increment: tile;
+}
+
+.tile::before {
+    content: counter(tile, decimal-leading-zero);
     font-size: 0.75rem;
     letter-spacing: 0.08em;
     color: var(--accent);
